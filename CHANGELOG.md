@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Automated GitHub Release workflow that builds a clean phpBB extension package on version bump.
+
+## [1.0.0] - 2026-11-22
+
+### Added
+- Post upvote and downvote system via AJAX with live score updates and vote retraction.
+- User total karma displayed in topic profiles, member profiles, and private messages.
+- Karma ranking page (`/karma/ranking`) and Top 5 leaders block on the board index.
+- Real-time notifications for received votes with automatic cleanup on retraction, reset, or deletion.
+- ACP settings (global toggle, downvotes toggle, vote flood interval, excluded forums).
+- ACP maintenance tools (resync scores, reset user karma & history, prune old vote logs, paginated vote audit log).
+- MCP moderation module (user karma overview, reset received/cast karma, manual karma adjustments with logging, per-post karma reset).
+- Permissions (`u_karma_view`, `u_karma_vote`, `u_karma_ranking`, `m_karma_manage`).
+- English (`en`), Portuguese (`pt`), and Brazilian Portuguese (`pt_br`) translations.
