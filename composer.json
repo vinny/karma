@@ -3,7 +3,7 @@
 	"type": "phpbb-extension",
 	"description": "Karma System adds post voting to phpBB, letting members upvote or downvote posts and highlighting active contributors across your board",
 	"homepage": "https://github.com/vinny",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"keywords": [
 		"phpbb",
 		"extension",

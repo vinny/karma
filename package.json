@@ -1,6 +1,6 @@
 {
   "name": "vinny-karma",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Karma score upvote/downvote system for posts - CSS and JS Linting",
   "scripts": {
     "test": "npm run lint:js && npm run lint:css",
