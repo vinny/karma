@@ -464,7 +464,7 @@ class vote
 
 		if (!$post || !$this->auth->acl_get('f_read', (int) $post['forum_id']) || !$this->content_visibility->is_visible('post', (int) $post['forum_id'], $post) || !$this->check_forum_password_access((int) $post['forum_id'], $post['forum_password']))
 		{
-			trigger_error('NO_POST', E_USER_WARNING);
+			trigger_error('KARMA_ERROR_POST_NOT_FOUND', E_USER_WARNING);
 		}
 
 		$poster_id = (int) $post['poster_id'];
