@@ -48,6 +48,8 @@ class main_module
 		$template = $phpbb_container->get('template');
 		/** @var \phpbb\user $user */
 		$user = $phpbb_container->get('user');
+		/** @var \phpbb\language\language $language */
+		$language = $phpbb_container->get('language');
 		/** @var \phpbb\config\config $config */
 		$config = $phpbb_container->get('config');
 		/** @var \phpbb\cache\driver\driver_interface $cache */
@@ -57,9 +59,9 @@ class main_module
 		$this->php_ext = $phpbb_container->getParameter('core.php_ext');
 		$table_prefix = $phpbb_container->getParameter('core.table_prefix');
 
-		$user->add_lang_ext('vinny/karma', 'info_acp_karma');
+		$language->add_lang('info_acp_karma', 'vinny/karma');
 
-		$this->page_title = $user->lang('ACP_VINNY_KARMA');
+		$this->page_title = $language->lang('ACP_VINNY_KARMA');
 
 		if ($mode === 'settings')
 		{
@@ -81,7 +83,7 @@ class main_module
 				$excluded_forums_str = implode(',', array_filter(array_map('intval', $excluded_forums)));
 				$config->set('vinny_karma_excluded_forums', $excluded_forums_str);
 
-				trigger_error($user->lang('VINNY_KARMA_SAVED') . adm_back_link($this->u_action));
+				trigger_error($language->lang('VINNY_KARMA_SAVED') . adm_back_link($this->u_action));
 			}
 
 			// Excluded forums select
@@ -156,7 +158,7 @@ class main_module
 					$phpbb_log = $phpbb_container->get('log');
 					$phpbb_log->add('admin', $user->data['user_id'], $user->ip, 'LOG_ACP_KARMA_RESYNC', time());
 
-					trigger_error($user->lang('VINNY_KARMA_RESYNC_SUCCESS') . adm_back_link($this->u_action));
+					trigger_error($language->lang('VINNY_KARMA_RESYNC_SUCCESS') . adm_back_link($this->u_action));
 				}
 				else if ($action === 'reset_user')
 				{
@@ -164,7 +166,7 @@ class main_module
 
 					if ($username === '')
 					{
-						trigger_error($user->lang('VINNY_KARMA_RESET_USER_NOT_FOUND') . adm_back_link($this->u_action), E_USER_WARNING);
+						trigger_error($language->lang('VINNY_KARMA_RESET_USER_NOT_FOUND') . adm_back_link($this->u_action), E_USER_WARNING);
 					}
 
 					$username_clean = utf8_clean_string($username);
@@ -178,7 +180,7 @@ class main_module
 
 					if (!$row)
 					{
-						trigger_error($user->lang('VINNY_KARMA_RESET_USER_NOT_FOUND') . adm_back_link($this->u_action), E_USER_WARNING);
+						trigger_error($language->lang('VINNY_KARMA_RESET_USER_NOT_FOUND') . adm_back_link($this->u_action), E_USER_WARNING);
 					}
 
 					$target_user_id = (int) $row['user_id'];
@@ -303,11 +305,11 @@ class main_module
 							$phpbb_log = $phpbb_container->get('log');
 							$phpbb_log->add('admin', $user->data['user_id'], $user->ip, 'LOG_ACP_KARMA_RESET_USER', time(), array($row['username']));
 
-						trigger_error(sprintf($user->lang('VINNY_KARMA_RESET_USER_SUCCESS'), $row['username']) . adm_back_link($this->u_action));
+						trigger_error(sprintf($language->lang('VINNY_KARMA_RESET_USER_SUCCESS'), $row['username']) . adm_back_link($this->u_action));
 					}
 					else
 					{
-						confirm_box(false, sprintf($user->lang('VINNY_KARMA_CONFIRM_RESET'), $row['username']), build_hidden_fields(array(
+						confirm_box(false, sprintf($language->lang('VINNY_KARMA_CONFIRM_RESET'), $row['username']), build_hidden_fields(array(
 							'username'			=> $username,
 							'submit_reset_user'	=> 1,
 							'i'					=> $id,
@@ -320,7 +322,7 @@ class main_module
 					$prune_days = $request->variable('prune_days', 0);
 					if ($prune_days <= 0)
 					{
-						trigger_error($user->lang('VINNY_KARMA_PRUNE_INVALID_DAYS') . adm_back_link($this->u_action), E_USER_WARNING);
+						trigger_error($language->lang('VINNY_KARMA_PRUNE_INVALID_DAYS') . adm_back_link($this->u_action), E_USER_WARNING);
 					}
 
 					if (confirm_box(true))
@@ -353,11 +355,11 @@ class main_module
 						$phpbb_log = $phpbb_container->get('log');
 						$phpbb_log->add('admin', $user->data['user_id'], $user->ip, 'LOG_ACP_KARMA_PRUNE', time(), array($prune_days, $affected_rows));
 
-						trigger_error(sprintf($user->lang('VINNY_KARMA_PRUNE_SUCCESS'), $affected_rows, $prune_days) . adm_back_link($this->u_action));
+						trigger_error(sprintf($language->lang('VINNY_KARMA_PRUNE_SUCCESS'), $affected_rows, $prune_days) . adm_back_link($this->u_action));
 					}
 					else
 					{
-						confirm_box(false, sprintf($user->lang('VINNY_KARMA_CONFIRM_PRUNE'), $prune_days), build_hidden_fields(array(
+						confirm_box(false, sprintf($language->lang('VINNY_KARMA_CONFIRM_PRUNE'), $prune_days), build_hidden_fields(array(
 							'prune_days'	=> $prune_days,
 							'submit_prune'	=> 1,
 							'i'				=> $id,
@@ -390,8 +392,8 @@ class main_module
 
 			while ($row = $db->sql_fetchrow($result))
 			{
-				$voter_link = $row['voter_id'] ? get_username_string('full', $row['voter_id'], $row['voter_username'], $row['voter_colour']) : $user->lang('GUEST');
-				$author_link = $row['author_id'] ? get_username_string('full', $row['author_id'], $row['author_username'], $row['author_colour']) : $user->lang('GUEST');
+				$voter_link = $row['voter_id'] ? get_username_string('full', $row['voter_id'], $row['voter_username'], $row['voter_colour']) : $language->lang('GUEST');
+				$author_link = $row['author_id'] ? get_username_string('full', $row['author_id'], $row['author_username'], $row['author_colour']) : $language->lang('GUEST');
 
 				$post_url = '';
 				if ($row['post_id'] && $row['topic_id'])

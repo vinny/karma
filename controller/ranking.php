@@ -29,8 +29,8 @@ class ranking
 	/** @var \phpbb\template\template */
 	protected $template;
 
-	/** @var \phpbb\user */
-	protected $user;
+	/** @var \phpbb\language\language */
+	protected $language;
 
 	/** @var \phpbb\config\config */
 	protected $config;
@@ -48,7 +48,7 @@ class ranking
 	* @param \phpbb\controller\helper $helper
 	* @param \phpbb\db\driver\driver_interface $db
 	* @param \phpbb\template\template $template
-	* @param \phpbb\user $user
+	* @param \phpbb\language\language $language
 	* @param \phpbb\config\config $config
 	* @param string $root_path
 	* @param string $php_ext
@@ -58,7 +58,7 @@ class ranking
 		\phpbb\controller\helper $helper,
 		\phpbb\db\driver\driver_interface $db,
 		\phpbb\template\template $template,
-		\phpbb\user $user,
+		\phpbb\language\language $language,
 		\phpbb\config\config $config,
 		$root_path,
 		$php_ext
@@ -68,7 +68,7 @@ class ranking
 		$this->helper = $helper;
 		$this->db = $db;
 		$this->template = $template;
-		$this->user = $user;
+		$this->language = $language;
 		$this->config = $config;
 		$this->root_path = $root_path;
 		$this->php_ext = $php_ext;
@@ -132,10 +132,10 @@ class ranking
 
 		// Add Breadcrumbs (navlinks)
 		$this->template->assign_block_vars('navlinks', array(
-			'FORUM_NAME'	=> $this->user->lang('KARMA_RANKING'),
+			'FORUM_NAME'	=> $this->language->lang('KARMA_RANKING'),
 			'U_VIEW_FORUM'	=> $this->helper->route('vinny_karma_ranking'),
 		));
 
-		return $this->helper->render('@vinny_karma/karma_ranking.html', $this->user->lang('KARMA_RANKING'));
+		return $this->helper->render('@vinny_karma/karma_ranking.html', $this->language->lang('KARMA_RANKING'));
 	}
 }

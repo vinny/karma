@@ -18,6 +18,7 @@ class vote_test extends \phpbb_test_case
 	protected $db;
 	protected $request;
 	protected $user;
+	protected $language;
 	protected $notification_manager;
 	protected $config;
 	protected $log;
@@ -36,6 +37,8 @@ class vote_test extends \phpbb_test_case
 			->disableOriginalConstructor()->getMock();
 		$this->user = $this->getMockBuilder('\phpbb\user')
 			->disableOriginalConstructor()->getMock();
+		$this->language = $this->getMockBuilder('\phpbb\language\language')
+			->disableOriginalConstructor()->getMock();
 		$this->notification_manager = $this->getMockBuilder('\phpbb\notification\manager')
 			->disableOriginalConstructor()->getMock();
 		$this->config = new \phpbb\config\config(array(
@@ -53,6 +56,7 @@ class vote_test extends \phpbb_test_case
 			$this->db,
 			$this->request,
 			$this->user,
+			$this->language,
 			$this->notification_manager,
 			$this->config,
 			$this->log,
@@ -67,7 +71,7 @@ class vote_test extends \phpbb_test_case
 
 	public function test_handle_vote_invalid_type()
 	{
-		$this->user->expects($this->any())
+		$this->language->expects($this->any())
 			->method('lang')
 			->will($this->returnCallback(function($key) {
 				return $key;
@@ -88,7 +92,7 @@ class vote_test extends \phpbb_test_case
 			'user_id' => 1 // ANONYMOUS
 		);
 
-		$this->user->expects($this->any())
+		$this->language->expects($this->any())
 			->method('lang')
 			->will($this->returnCallback(function($key) {
 				return $key;
@@ -110,7 +114,7 @@ class vote_test extends \phpbb_test_case
 			'user_form_salt' => 'some_salt',
 		);
 
-		$this->user->expects($this->any())
+		$this->language->expects($this->any())
 			->method('lang')
 			->will($this->returnCallback(function($key) {
 				return $key;
@@ -137,7 +141,7 @@ class vote_test extends \phpbb_test_case
 			'user_form_salt' => 'some_salt',
 		);
 
-		$this->user->expects($this->any())
+		$this->language->expects($this->any())
 			->method('lang')
 			->will($this->returnCallback(function($key) {
 				return $key;
@@ -184,7 +188,7 @@ class vote_test extends \phpbb_test_case
 			'user_form_salt' => 'some_salt',
 		);
 
-		$this->user->expects($this->any())
+		$this->language->expects($this->any())
 			->method('lang')
 			->will($this->returnCallback(function($key) {
 				return $key;

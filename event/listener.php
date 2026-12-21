@@ -32,6 +32,9 @@ class listener implements EventSubscriberInterface
 	/** @var \phpbb\user */
 	protected $user;
 
+	/** @var \phpbb\language\language */
+	protected $language;
+
 	/** @var \phpbb\notification\manager */
 	protected $notification_manager;
 
@@ -61,6 +64,7 @@ class listener implements EventSubscriberInterface
 	* @param \phpbb\db\driver\driver_interface $db
 	* @param \phpbb\template\template $template
 	* @param \phpbb\user $user
+	* @param \phpbb\language\language $language
 	* @param \phpbb\notification\manager $notification_manager
 	* @param \phpbb\config\config $config
 	* @param string $root_path
@@ -73,6 +77,7 @@ class listener implements EventSubscriberInterface
 		\phpbb\db\driver\driver_interface $db,
 		\phpbb\template\template $template,
 		\phpbb\user $user,
+		\phpbb\language\language $language,
 		\phpbb\notification\manager $notification_manager,
 		\phpbb\config\config $config,
 		$root_path,
@@ -85,6 +90,7 @@ class listener implements EventSubscriberInterface
 		$this->db = $db;
 		$this->template = $template;
 		$this->user = $user;
+		$this->language = $language;
 		$this->notification_manager = $notification_manager;
 		$this->config = $config;
 		$this->root_path = $root_path;
@@ -140,7 +146,7 @@ class listener implements EventSubscriberInterface
 	*/
 	public function add_permissions($event)
 	{
-		$this->user->add_lang_ext('vinny/karma', 'permissions_karma');
+		$this->language->add_lang('permissions_karma', 'vinny/karma');
 
 		$categories = $event['categories'];
 		$categories['karma_system'] = 'ACL_CAT_KARMA_SYSTEM';
@@ -193,11 +199,11 @@ class listener implements EventSubscriberInterface
 			$this->template->assign_vars(array(
 				'S_VIEWTOPIC_KARMA' => $can_view,
 				'S_KARMA_ENABLE_DOWNVOTE' => isset($this->config['vinny_karma_enable_downvote']) ? (bool) $this->config['vinny_karma_enable_downvote'] : true,
-				'L_KARMA_UPVOTE' => $this->user->lang('KARMA_UPVOTE'),
-				'L_KARMA_DOWNVOTE' => $this->user->lang('KARMA_DOWNVOTE'),
-				'L_KARMA_ALREADY_VOTED_UP' => $this->user->lang('KARMA_ALREADY_VOTED_UP'),
-				'L_KARMA_ALREADY_VOTED_DOWN' => $this->user->lang('KARMA_ALREADY_VOTED_DOWN'),
-				'L_KARMA_ERROR_VOTE_FAILED' => $this->user->lang('KARMA_ERROR_VOTE_FAILED'),
+				'L_KARMA_UPVOTE' => $this->language->lang('KARMA_UPVOTE'),
+				'L_KARMA_DOWNVOTE' => $this->language->lang('KARMA_DOWNVOTE'),
+				'L_KARMA_ALREADY_VOTED_UP' => $this->language->lang('KARMA_ALREADY_VOTED_UP'),
+				'L_KARMA_ALREADY_VOTED_DOWN' => $this->language->lang('KARMA_ALREADY_VOTED_DOWN'),
+				'L_KARMA_ERROR_VOTE_FAILED' => $this->language->lang('KARMA_ERROR_VOTE_FAILED'),
 			));
 			$global_assigned = true;
 		}

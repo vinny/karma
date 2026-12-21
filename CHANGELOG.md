@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Upgraded ESLint and Stylelint devDependencies to latest major versions and migrated to ESLint flat config.
 - Removed unused `composer.lock` file.
+- Replaced deprecated `user::lang()` and `user::add_lang_ext()` calls with the `\phpbb\language\language` service.
 
 ### Fixed
 - Prevented duplicate karma lines in post mini-profiles when other extensions (such as Thanks for Posts) add extra `.profile-posts` elements.

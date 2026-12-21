@@ -32,6 +32,9 @@ class vote
 	/** @var \phpbb\user */
 	protected $user;
 
+	/** @var \phpbb\language\language */
+	protected $language;
+
 	/** @var \phpbb\notification\manager */
 	protected $notification_manager;
 
@@ -58,6 +61,7 @@ class vote
 	* @param \phpbb\db\driver\driver_interface $db
 	* @param \phpbb\request\request $request
 	* @param \phpbb\user $user
+	* @param \phpbb\language\language $language
 	* @param \phpbb\notification\manager $notification_manager
 	* @param \phpbb\config\config $config
 	* @param \phpbb\log\log $log
@@ -71,6 +75,7 @@ class vote
 		\phpbb\db\driver\driver_interface $db,
 		\phpbb\request\request $request,
 		\phpbb\user $user,
+		\phpbb\language\language $language,
 		\phpbb\notification\manager $notification_manager,
 		\phpbb\config\config $config,
 		\phpbb\log\log $log,
@@ -84,6 +89,7 @@ class vote
 		$this->db = $db;
 		$this->request = $request;
 		$this->user = $user;
+		$this->language = $language;
 		$this->notification_manager = $notification_manager;
 		$this->config = $config;
 		$this->log = $log;
@@ -106,8 +112,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_VOTE_FAILED'),
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_VOTE_FAILED'),
 			));
 		}
 
@@ -116,8 +122,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_MUST_LOG_IN')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_MUST_LOG_IN')
 			));
 		}
 
@@ -129,8 +135,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('FORM_INVALID')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('FORM_INVALID')
 			));
 		}
 
@@ -147,8 +153,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_POST_NOT_FOUND')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_POST_NOT_FOUND')
 			));
 		}
 
@@ -158,8 +164,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_NO_PERMISSION')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_NO_PERMISSION')
 			));
 		}
 
@@ -169,8 +175,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_NO_PERMISSION')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_NO_PERMISSION')
 			));
 		}
 
@@ -183,8 +189,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_NO_PERMISSION')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_NO_PERMISSION')
 			));
 		}
 
@@ -193,8 +199,8 @@ class vote
 		{
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_SELF_VOTE')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_SELF_VOTE')
 			));
 		}
 
@@ -218,8 +224,8 @@ class vote
 					$remaining = $flood_interval - $time_passed;
 					return new JsonResponse(array(
 						'status'	=> 'error',
-						'title'		=> $this->user->lang('KARMA'),
-						'message'	=> sprintf($this->user->lang('KARMA_ERROR_FLOOD'), $remaining)
+						'title'		=> $this->language->lang('KARMA'),
+						'message'	=> sprintf($this->language->lang('KARMA_ERROR_FLOOD'), $remaining)
 					));
 				}
 			}
@@ -253,8 +259,8 @@ class vote
 
 			return new JsonResponse(array(
 				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_NO_PERMISSION')
+				'title'		=> $this->language->lang('KARMA'),
+				'message'	=> $this->language->lang('KARMA_ERROR_NO_PERMISSION')
 			));
 		}
 
@@ -273,8 +279,8 @@ class vote
 
 				return new JsonResponse(array(
 					'status'	=> 'error',
-					'title'		=> $this->user->lang('KARMA'),
-					'message'	=> $this->user->lang('KARMA_ERROR_ALREADY_VOTED')
+					'title'		=> $this->language->lang('KARMA'),
+					'message'	=> $this->language->lang('KARMA_ERROR_ALREADY_VOTED')
 				));
 			}
 			// If voting in the opposite direction, retract the current vote (reset to 0)
@@ -308,8 +314,8 @@ class vote
 
 				return new JsonResponse(array(
 					'status'	=> 'error',
-					'title'		=> $this->user->lang('KARMA'),
-					'message'	=> $this->user->lang('KARMA_ERROR_VOTE_FAILED')
+					'title'		=> $this->language->lang('KARMA'),
+					'message'	=> $this->language->lang('KARMA_ERROR_VOTE_FAILED')
 				));
 			}
 		}
@@ -333,8 +339,8 @@ class vote
 
 				return new JsonResponse(array(
 					'status'	=> 'error',
-					'title'		=> $this->user->lang('KARMA'),
-					'message'	=> $this->user->lang('KARMA_ERROR_ALREADY_VOTED')
+					'title'		=> $this->language->lang('KARMA'),
+					'message'	=> $this->language->lang('KARMA_ERROR_ALREADY_VOTED')
 				));
 			}
 
@@ -526,7 +532,7 @@ class vote
 				$this->db->sql_transaction('commit');
 
 				// Fetch poster username for logging
-				$poster_name = $this->user->lang['GUEST'];
+				$poster_name = $this->language->lang('GUEST');
 				if ($poster_id !== ANONYMOUS)
 				{
 					$sql = 'SELECT username FROM ' . USERS_TABLE . ' WHERE user_id = ' . (int) $poster_id;
@@ -544,11 +550,11 @@ class vote
 				));
 
 			meta_refresh(3, $redirect_url);
-			trigger_error($this->user->lang('VINNY_KARMA_MCP_RESET_POST_SUCCESS', $post_id) . '<br /><br />' . sprintf($this->user->lang['RETURN_PAGE'], '<a href="' . $redirect_url . '">', '</a>'));
+			trigger_error($this->language->lang('VINNY_KARMA_MCP_RESET_POST_SUCCESS', $post_id) . '<br /><br />' . sprintf($this->language->lang('RETURN_PAGE'), '<a href="' . $redirect_url . '">', '</a>'));
 		}
 		else
 		{
-			confirm_box(false, $this->user->lang('VINNY_KARMA_MCP_RESET_POST_CONFIRM'), build_hidden_fields(array(
+			confirm_box(false, $this->language->lang('VINNY_KARMA_MCP_RESET_POST_CONFIRM'), build_hidden_fields(array(
 				'hash'	=> $hash,
 			)));
 
