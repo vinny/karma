@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Prevented duplicate karma lines in post mini-profiles when other extensions (such as Thanks for Posts) add extra `.profile-posts` elements.
 - Allowed users to retract their upvote when downvotes are disabled.
+- Updated karma scores, votes, and notifications when changing a post's author in MCP or deleting a forum with its posts in ACP.
 
 ## [1.0.0] - 2026-11-22
 
