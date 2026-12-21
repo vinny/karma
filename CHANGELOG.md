@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgraded ESLint and Stylelint devDependencies to latest major versions and migrated to ESLint flat config.
 - Removed unused `composer.lock` file.
 
+### Fixed
+- Prevented duplicate karma lines in post mini-profiles when other extensions (such as Thanks for Posts) add extra `.profile-posts` elements.
+
 ## [1.0.0] - 2026-11-22
 
 ### Added

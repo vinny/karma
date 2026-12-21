@@ -23,7 +23,7 @@
 	$(function() {
 		$('.profile-karma').each(function() {
 			var $profile = $(this).closest('.postprofile');
-			var $posts = $profile.find('.profile-posts');
+			var $posts = $profile.find('.profile-posts').first();
 			if ($posts.length) {
 				$(this).insertAfter($posts);
 			}
@@ -84,7 +84,7 @@
 								var $newKarmaLine = $('<dd></dd>', { 'class': 'profile-custom-field profile-karma' })
 									.append($('<strong></strong>').text(langKarma + ' '))
 									.append($('<span></span>', { 'class': 'profile-karma-value' }).text(res.user_karma));
-								var $posts = $profile.find('.profile-posts');
+								var $posts = $profile.find('.profile-posts').first();
 								if ($posts.length) {
 									$newKarmaLine.insertAfter($posts);
 								} else {
