@@ -28,27 +28,6 @@
 
 <div class="panel">
 	<div class="inner">
-		<h3>{{ lang('VINNY_KARMA_MCP_RESET_ACTIONS') }}</h3>
-		<p>{{ lang('VINNY_KARMA_MCP_RESET_ACTIONS_EXPLAIN') }}</p>
-		<fieldset>
-			<dl>
-				<dt><label>{{ lang('VINNY_KARMA_MCP_RESET_RECEIVED') }}{{ lang('COLON') }}</label><br /><span>{{ lang('VINNY_KARMA_MCP_RESET_RECEIVED_EXPLAIN') }}</span></dt>
-				<dd>
-					<input type="submit" name="action[reset_received]" value="{{ lang('VINNY_KARMA_MCP_RESET') }}" class="button2" />
-				</dd>
-			</dl>
-			<dl>
-				<dt><label>{{ lang('VINNY_KARMA_MCP_RESET_CAST') }}{{ lang('COLON') }}</label><br /><span>{{ lang('VINNY_KARMA_MCP_RESET_CAST_EXPLAIN') }}</span></dt>
-				<dd>
-					<input type="submit" name="action[reset_cast]" value="{{ lang('VINNY_KARMA_MCP_RESET') }}" class="button2" />
-				</dd>
-			</dl>
-		</fieldset>
-	</div>
-</div>
-
-<div class="panel">
-	<div class="inner">
 
 	<h3>{{ lang('VINNY_KARMA_MCP_ADJUST_BALANCE') }}</h3>
 	<p>{{ lang('VINNY_KARMA_MCP_ADJUST_BALANCE_EXPLAIN') }}</p>
@@ -72,6 +51,27 @@
 	<input type="submit" name="action[adjust_balance]" value="{{ lang('SUBMIT') }}" class="button1" />
 	{{ S_FORM_TOKEN }}
 </fieldset>
+
+<div class="panel">
+	<div class="inner">
+		<h3>{{ lang('VINNY_KARMA_MCP_RESET_ACTIONS') }}</h3>
+		<p>{{ lang('VINNY_KARMA_MCP_RESET_ACTIONS_EXPLAIN') }}</p>
+		<fieldset>
+			<dl>
+				<dt><label>{{ lang('VINNY_KARMA_MCP_RESET_RECEIVED') }}{{ lang('COLON') }}</label><br /><span>{{ lang('VINNY_KARMA_MCP_RESET_RECEIVED_EXPLAIN') }}</span></dt>
+				<dd>
+					<input type="submit" name="action[reset_received]" value="{{ lang('VINNY_KARMA_MCP_RESET') }}" class="button2" />
+				</dd>
+			</dl>
+			<dl>
+				<dt><label>{{ lang('VINNY_KARMA_MCP_RESET_CAST') }}{{ lang('COLON') }}</label><br /><span>{{ lang('VINNY_KARMA_MCP_RESET_CAST_EXPLAIN') }}</span></dt>
+				<dd>
+					<input type="submit" name="action[reset_cast]" value="{{ lang('VINNY_KARMA_MCP_RESET') }}" class="button2" />
+				</dd>
+			</dl>
+		</fieldset>
+	</div>
+</div>
 
 <div class="panel">
 	<div class="inner">
