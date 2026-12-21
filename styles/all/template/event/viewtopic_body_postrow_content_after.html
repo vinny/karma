@@ -1,6 +1,6 @@
 {% if postrow.S_KARMA_VIEW %}
-	<div class="karma-panel{% if postrow.S_VOTED_UP %} voted-up{% elseif postrow.S_VOTED_DOWN %} voted-down{% endif %}{% if not postrow.S_KARMA_VOTE %} karma-disabled{% endif %}">
-		{% if S_KARMA_ENABLE_DOWNVOTE %}
+	<div class="karma-panel{% if postrow.S_VOTED_UP %} voted-up{% elseif postrow.S_VOTED_DOWN %} voted-down{% endif %}{% if not postrow.S_KARMA_VOTE %} karma-disabled{% endif %}"{% if postrow.S_KARMA_VOTE %} data-downvote-url="{{ postrow.U_DOWNVOTE_API }}"{% endif %}>
+		{% if S_KARMA_ENABLE_DOWNVOTE or (postrow.S_KARMA_VOTE and postrow.S_VOTED_UP) %}
 			{% if postrow.S_KARMA_VOTE %}
 				<a {% if postrow.S_VOTED_DOWN %}href="javascript:void(0);" class="button button-icon-only karma-vote-btn karma-downvote karma-btn-blocked" title="{{ lang('KARMA_ALREADY_VOTED_DOWN')|e('html_attr') }}"{% else %}href="{{ postrow.U_DOWNVOTE_API }}" data-ajax="vinny_karma_vote" class="button button-icon-only karma-vote-btn karma-downvote" title="{{ lang('KARMA_DOWNVOTE')|e('html_attr') }}"{% endif %} data-vote-url="{{ postrow.U_DOWNVOTE_API }}">
 					<i class="icon fa-arrow-down fa-fw" aria-hidden="true"></i>

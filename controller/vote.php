@@ -174,16 +174,7 @@ class vote
 			));
 		}
 
-		// Verify Downvotes are Enabled if Type is Downvote
 		$enable_downvote = isset($this->config['vinny_karma_enable_downvote']) ? (bool) $this->config['vinny_karma_enable_downvote'] : true;
-		if ($type === 'down' && !$enable_downvote)
-		{
-			return new JsonResponse(array(
-				'status'	=> 'error',
-				'title'		=> $this->user->lang('KARMA'),
-				'message'	=> $this->user->lang('KARMA_ERROR_NO_PERMISSION')
-			));
-		}
 
 		$poster_id = (int) $post['poster_id'];
 
@@ -254,6 +245,18 @@ class vote
 		$result = $this->db->sql_query($sql);
 		$existing_vote = $this->db->sql_fetchrow($result);
 		$this->db->sql_freeresult($result);
+
+		// Allow downvote only to retract an existing upvote when downvotes are disabled
+		if ($type === 'down' && !$enable_downvote && !$existing_vote)
+		{
+			$this->db->sql_transaction('rollback');
+
+			return new JsonResponse(array(
+				'status'	=> 'error',
+				'title'		=> $this->user->lang('KARMA'),
+				'message'	=> $this->user->lang('KARMA_ERROR_NO_PERMISSION')
+			));
+		}
 
 		$db_action = 'insert';
 		$existing_vote_id = 0;

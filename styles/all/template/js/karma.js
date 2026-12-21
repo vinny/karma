@@ -101,8 +101,9 @@
 
 			var $upvoteBtn = $panel.find('.karma-upvote');
 			var $downvoteBtn = $panel.find('.karma-downvote');
+			var downvoteEnabled = $config.attr('data-downvote-enabled') !== '0';
 			var upvoteUrl = getSafeVoteUrl($upvoteBtn.attr('data-vote-url'));
-			var downvoteUrl = getSafeVoteUrl($downvoteBtn.attr('data-vote-url'));
+			var downvoteUrl = getSafeVoteUrl($downvoteBtn.attr('data-vote-url') || $panel.attr('data-downvote-url'));
 			var langUp = $config.attr('data-lang-upvote');
 			var langDown = $config.attr('data-lang-downvote');
 			var langAlreadyUp = $config.attr('data-lang-already-up');
@@ -116,6 +117,17 @@
 					.attr('title', langAlreadyUp)
 					.removeAttr('data-ajax')
 					.off('click');
+				// Ensure downvote button exists so the user can retract their upvote even when downvotes are disabled
+				if (!$downvoteBtn.length && downvoteUrl !== '#') {
+					$downvoteBtn = $('<a></a>', {
+						'class': 'button button-icon-only karma-vote-btn karma-downvote',
+						'data-vote-url': downvoteUrl
+					}).append($('<i></i>', {
+						'class': 'icon fa-arrow-down fa-fw',
+						'aria-hidden': 'true'
+					}));
+					$panel.prepend($downvoteBtn);
+				}
 				// Enable downvote
 				$downvoteBtn.removeClass('karma-btn-blocked')
 					.attr('href', downvoteUrl)
@@ -156,15 +168,19 @@
 					callback: 'vinny_karma_vote'
 				});
 
-				$downvoteBtn.removeClass('karma-btn-blocked')
-					.attr('href', downvoteUrl)
-					.attr('title', langDown)
-					.attr('data-ajax', 'vinny_karma_vote')
-					.off('click');
-				phpbb.ajaxify({
-					selector: $downvoteBtn,
-					callback: 'vinny_karma_vote'
-				});
+				if (!downvoteEnabled) {
+					$downvoteBtn.remove();
+				} else {
+					$downvoteBtn.removeClass('karma-btn-blocked')
+						.attr('href', downvoteUrl)
+						.attr('title', langDown)
+						.attr('data-ajax', 'vinny_karma_vote')
+						.off('click');
+					phpbb.ajaxify({
+						selector: $downvoteBtn,
+						callback: 'vinny_karma_vote'
+					});
+				}
 			}
 		} else {
 			// Get fallback language strings from data attributes
