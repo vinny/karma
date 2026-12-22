@@ -590,7 +590,7 @@ class listener implements EventSubscriberInterface
 		$sql = 'SELECT v.vote_id, p.poster_id
 			FROM ' . $this->table_prefix . 'vinny_karma_votes v
 			INNER JOIN ' . POSTS_TABLE . ' p ON (v.post_id = p.post_id)
-			WHERE p.forum_id = ' . $forum_id;
+			WHERE p.forum_id = ' . (int) $forum_id;
 		$result = $this->db->sql_query($sql);
 		while ($row = $this->db->sql_fetchrow($result))
 		{
@@ -612,7 +612,7 @@ class listener implements EventSubscriberInterface
 
 		$sql = 'UPDATE ' . POSTS_TABLE . '
 			SET post_karma = 0
-			WHERE forum_id = ' . $forum_id;
+			WHERE forum_id = ' . (int) $forum_id;
 		$this->db->sql_query($sql);
 
 		$this->resync_users($poster_ids);
