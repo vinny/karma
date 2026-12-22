@@ -61,6 +61,8 @@ class main_module
 		$template = $phpbb_container->get('template');
 		/** @var \phpbb\user $user */
 		$user = $phpbb_container->get('user');
+		/** @var \phpbb\language\language $language */
+		$language = $phpbb_container->get('language');
 		/** @var \phpbb\auth\auth $auth */
 		$auth = $phpbb_container->get('auth');
 		/** @var \phpbb\cache\driver\driver_interface $cache */
@@ -76,10 +78,9 @@ class main_module
 			trigger_error('NOT_AUTHORISED', E_USER_WARNING);
 		}
 
-		$user->add_lang_ext('vinny/karma', 'karma');
-		$user->add_lang_ext('vinny/karma', 'info_mcp_karma');
+		$language->add_lang(array('karma', 'info_mcp_karma'), 'vinny/karma');
 
-		$this->page_title = $user->lang('MCP_KARMA');
+		$this->page_title = $language->lang('MCP_KARMA');
 
 		$action = $request->variable('action', array('' => ''));
 
@@ -100,7 +101,7 @@ class main_module
 					'U_FIND_USERNAME'	=> append_sid("{$this->root_path}memberlist.{$this->php_ext}", 'mode=searchuser&amp;form=mcp&amp;field=username&amp;select_single=true'),
 					'U_POST_ACTION'		=> str_replace('mode=karma_user', 'mode=karma_user_details', $this->u_action),
 
-					'L_TITLE'			=> $user->lang['MCP_KARMA'],
+					'L_TITLE'			=> $language->lang('MCP_KARMA'),
 				));
 
 				$this->tpl_name = 'mcp_karma_front';
@@ -205,11 +206,11 @@ class main_module
 							));
 
 							meta_refresh(3, $this->u_action);
-							trigger_error(sprintf($user->lang('VINNY_KARMA_MCP_RESET_RECEIVED_SUCCESS'), $userrow['username']) . '<br /><br />' . sprintf($user->lang['RETURN_PAGE'], '<a href="' . $this->u_action . '">', '</a>'));
+							trigger_error(sprintf($language->lang('VINNY_KARMA_MCP_RESET_RECEIVED_SUCCESS'), $userrow['username']) . '<br /><br />' . sprintf($language->lang('RETURN_PAGE'), '<a href="' . $this->u_action . '">', '</a>'));
 						}
 						else
 						{
-							confirm_box(false, sprintf($user->lang('VINNY_KARMA_MCP_CONFIRM_RESET_RECEIVED'), $userrow['username']), build_hidden_fields(array(
+							confirm_box(false, sprintf($language->lang('VINNY_KARMA_MCP_CONFIRM_RESET_RECEIVED'), $userrow['username']), build_hidden_fields(array(
 								'action[reset_received]'	=> 1,
 								'u'							=> $user_id,
 							)));
@@ -308,11 +309,11 @@ class main_module
 								));
 
 							meta_refresh(3, $this->u_action);
-							trigger_error(sprintf($user->lang('VINNY_KARMA_MCP_RESET_CAST_SUCCESS'), $userrow['username']) . '<br /><br />' . sprintf($user->lang['RETURN_PAGE'], '<a href="' . $this->u_action . '">', '</a>'));
+							trigger_error(sprintf($language->lang('VINNY_KARMA_MCP_RESET_CAST_SUCCESS'), $userrow['username']) . '<br /><br />' . sprintf($language->lang('RETURN_PAGE'), '<a href="' . $this->u_action . '">', '</a>'));
 						}
 						else
 						{
-							confirm_box(false, sprintf($user->lang('VINNY_KARMA_MCP_CONFIRM_RESET_CAST'), $userrow['username']), build_hidden_fields(array(
+							confirm_box(false, sprintf($language->lang('VINNY_KARMA_MCP_CONFIRM_RESET_CAST'), $userrow['username']), build_hidden_fields(array(
 								'action[reset_cast]'	=> 1,
 								'u'						=> $user_id,
 							)));
@@ -325,7 +326,7 @@ class main_module
 
 						if ($adjustment === 0 || $reason === '')
 						{
-							trigger_error($user->lang('VINNY_KARMA_MCP_ADJUST_REQUIRED'), E_USER_WARNING);
+							trigger_error($language->lang('VINNY_KARMA_MCP_ADJUST_REQUIRED'), E_USER_WARNING);
 						}
 
 						if (confirm_box(true))
@@ -349,11 +350,11 @@ class main_module
 							));
 
 							meta_refresh(3, $this->u_action);
-							trigger_error(sprintf($user->lang('VINNY_KARMA_MCP_ADJUST_SUCCESS'), $userrow['username'], $adjustment) . '<br /><br />' . sprintf($user->lang['RETURN_PAGE'], '<a href="' . $this->u_action . '">', '</a>'));
+							trigger_error(sprintf($language->lang('VINNY_KARMA_MCP_ADJUST_SUCCESS'), $userrow['username'], $adjustment) . '<br /><br />' . sprintf($language->lang('RETURN_PAGE'), '<a href="' . $this->u_action . '">', '</a>'));
 						}
 						else
 						{
-							confirm_box(false, sprintf($user->lang('VINNY_KARMA_MCP_CONFIRM_ADJUST'), $userrow['username'], $adjustment), build_hidden_fields(array(
+							confirm_box(false, sprintf($language->lang('VINNY_KARMA_MCP_CONFIRM_ADJUST'), $userrow['username'], $adjustment), build_hidden_fields(array(
 								'action[adjust_balance]'	=> 1,
 								'adjust_amount'				=> $adjustment,
 								'adjust_reason'				=> $reason,
@@ -398,8 +399,8 @@ class main_module
 
 				while ($row = $db->sql_fetchrow($result))
 				{
-					$voter_link = $row['voter_id'] ? get_username_string('full', $row['voter_id'], $row['voter_username'], $row['voter_colour']) : $user->lang('GUEST');
-					$author_link = $row['author_id'] ? get_username_string('full', $row['author_id'], $row['author_username'], $row['author_colour']) : $user->lang('GUEST');
+					$voter_link = $row['voter_id'] ? get_username_string('full', $row['voter_id'], $row['voter_username'], $row['voter_colour']) : $language->lang('GUEST');
+					$author_link = $row['author_id'] ? get_username_string('full', $row['author_id'], $row['author_username'], $row['author_colour']) : $language->lang('GUEST');
 
 					$post_url = '';
 					if ($row['post_id'] && $row['topic_id'])
@@ -426,9 +427,9 @@ class main_module
 				$template->assign_vars(array(
 					'U_POST_ACTION'		=> $this->u_action,
 
-					'L_TITLE'			=> $user->lang['MCP_KARMA_USER_DETAILS'],
+					'L_TITLE'			=> $language->lang('MCP_KARMA_USER_DETAILS'),
 
-					'TOTAL_REPORTS'		=> $user->lang('VINNY_KARMA_MCP_TOTAL_VOTES', $total_votes),
+					'TOTAL_REPORTS'		=> $language->lang('VINNY_KARMA_MCP_TOTAL_VOTES', $total_votes),
 
 					'USER_KARMA'		=> (int) $userrow['user_karma'],
 

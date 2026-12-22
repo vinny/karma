@@ -32,6 +32,9 @@ class listener implements EventSubscriberInterface
 	/** @var \phpbb\user */
 	protected $user;
 
+	/** @var \phpbb\language\language */
+	protected $language;
+
 	/** @var \phpbb\notification\manager */
 	protected $notification_manager;
 
@@ -61,6 +64,7 @@ class listener implements EventSubscriberInterface
 	* @param \phpbb\db\driver\driver_interface $db
 	* @param \phpbb\template\template $template
 	* @param \phpbb\user $user
+	* @param \phpbb\language\language $language
 	* @param \phpbb\notification\manager $notification_manager
 	* @param \phpbb\config\config $config
 	* @param string $root_path
@@ -73,6 +77,7 @@ class listener implements EventSubscriberInterface
 		\phpbb\db\driver\driver_interface $db,
 		\phpbb\template\template $template,
 		\phpbb\user $user,
+		\phpbb\language\language $language,
 		\phpbb\notification\manager $notification_manager,
 		\phpbb\config\config $config,
 		$root_path,
@@ -85,6 +90,7 @@ class listener implements EventSubscriberInterface
 		$this->db = $db;
 		$this->template = $template;
 		$this->user = $user;
+		$this->language = $language;
 		$this->notification_manager = $notification_manager;
 		$this->config = $config;
 		$this->root_path = $root_path;
@@ -111,6 +117,8 @@ class listener implements EventSubscriberInterface
 			'core.get_logs_modify_type'							=> 'get_logs_modify_type',
 			'core.delete_user_before'							=> 'delete_user_before',
 			'core.delete_posts_after'							=> 'delete_posts_after',
+			'core.mcp_change_poster_after'						=> 'change_poster_after',
+			'core.delete_forum_content_before_query'			=> 'delete_forum_content',
 			'core.index_modify_page_title'						=> 'index_modify_page_title',
 			'core.ucp_pm_view_message'							=> 'ucp_pm_view_message',
 		);
@@ -138,7 +146,7 @@ class listener implements EventSubscriberInterface
 	*/
 	public function add_permissions($event)
 	{
-		$this->user->add_lang_ext('vinny/karma', 'permissions_karma');
+		$this->language->add_lang('permissions_karma', 'vinny/karma');
 
 		$categories = $event['categories'];
 		$categories['karma_system'] = 'ACL_CAT_KARMA_SYSTEM';
@@ -191,11 +199,11 @@ class listener implements EventSubscriberInterface
 			$this->template->assign_vars(array(
 				'S_VIEWTOPIC_KARMA' => $can_view,
 				'S_KARMA_ENABLE_DOWNVOTE' => isset($this->config['vinny_karma_enable_downvote']) ? (bool) $this->config['vinny_karma_enable_downvote'] : true,
-				'L_KARMA_UPVOTE' => $this->user->lang('KARMA_UPVOTE'),
-				'L_KARMA_DOWNVOTE' => $this->user->lang('KARMA_DOWNVOTE'),
-				'L_KARMA_ALREADY_VOTED_UP' => $this->user->lang('KARMA_ALREADY_VOTED_UP'),
-				'L_KARMA_ALREADY_VOTED_DOWN' => $this->user->lang('KARMA_ALREADY_VOTED_DOWN'),
-				'L_KARMA_ERROR_VOTE_FAILED' => $this->user->lang('KARMA_ERROR_VOTE_FAILED'),
+				'L_KARMA_UPVOTE' => $this->language->lang('KARMA_UPVOTE'),
+				'L_KARMA_DOWNVOTE' => $this->language->lang('KARMA_DOWNVOTE'),
+				'L_KARMA_ALREADY_VOTED_UP' => $this->language->lang('KARMA_ALREADY_VOTED_UP'),
+				'L_KARMA_ALREADY_VOTED_DOWN' => $this->language->lang('KARMA_ALREADY_VOTED_DOWN'),
+				'L_KARMA_ERROR_VOTE_FAILED' => $this->language->lang('KARMA_ERROR_VOTE_FAILED'),
 			));
 			$global_assigned = true;
 		}
@@ -552,23 +560,86 @@ class listener implements EventSubscriberInterface
 
 		if (!empty($poster_ids))
 		{
-			$poster_ids = array_filter(array_map('intval', $poster_ids), function($id) {
-				return $id && $id != ANONYMOUS;
-			});
-
-			if (!empty($poster_ids))
-			{
-				// Recalculate user_karma for the affected poster_ids
-				$sql = 'UPDATE ' . USERS_TABLE . '
-					SET user_karma = user_karma_adjustment + (
-						SELECT COALESCE(SUM(post_karma), 0)
-						FROM ' . POSTS_TABLE . '
-						WHERE poster_id = ' . USERS_TABLE . '.user_id
-					)
-					WHERE ' . $this->db->sql_in_set('user_id', $poster_ids);
-				$this->db->sql_query($sql);
-			}
+			$this->resync_users($poster_ids);
 		}
+	}
+
+	/**
+	* Recalculate karma scores for both old and new authors when a post's poster is changed
+	*
+	* @param \phpbb\event\data $event
+	*/
+	public function change_poster_after($event)
+	{
+		$this->resync_users(array(
+			(int) $event['post_info']['poster_id'],
+			(int) $event['userdata']['user_id'],
+		));
+	}
+
+	/**
+	* Clean up karma votes, notifications, and scores before forum content is deleted
+	*
+	* @param \phpbb\event\data $event
+	*/
+	public function delete_forum_content($event)
+	{
+		$forum_id = (int) $event['forum_id'];
+
+		$vote_ids = $poster_ids = array();
+		$sql = 'SELECT v.vote_id, p.poster_id
+			FROM ' . $this->table_prefix . 'vinny_karma_votes v
+			INNER JOIN ' . POSTS_TABLE . ' p ON (v.post_id = p.post_id)
+			WHERE p.forum_id = ' . $forum_id;
+		$result = $this->db->sql_query($sql);
+		while ($row = $this->db->sql_fetchrow($result))
+		{
+			$vote_ids[] = (int) $row['vote_id'];
+			$poster_ids[] = (int) $row['poster_id'];
+		}
+		$this->db->sql_freeresult($result);
+
+		if (empty($vote_ids))
+		{
+			return;
+		}
+
+		$this->notification_manager->delete_notifications('vinny.karma.notification.type.karma_vote', $vote_ids);
+
+		$sql = 'DELETE FROM ' . $this->table_prefix . 'vinny_karma_votes
+			WHERE ' . $this->db->sql_in_set('vote_id', $vote_ids);
+		$this->db->sql_query($sql);
+
+		$sql = 'UPDATE ' . POSTS_TABLE . '
+			SET post_karma = 0
+			WHERE forum_id = ' . $forum_id;
+		$this->db->sql_query($sql);
+
+		$this->resync_users($poster_ids);
+	}
+
+	/**
+	* Recalculate user_karma for the given user IDs
+	*
+	* @param array $user_ids
+	*/
+	protected function resync_users(array $user_ids)
+	{
+		$user_ids = array_diff(array_unique(array_map('intval', $user_ids)), array(0, ANONYMOUS));
+
+		if (empty($user_ids))
+		{
+			return;
+		}
+
+		$sql = 'UPDATE ' . USERS_TABLE . '
+			SET user_karma = user_karma_adjustment + (
+				SELECT COALESCE(SUM(post_karma), 0)
+				FROM ' . POSTS_TABLE . '
+				WHERE poster_id = ' . USERS_TABLE . '.user_id
+			)
+			WHERE ' . $this->db->sql_in_set('user_id', $user_ids);
+		$this->db->sql_query($sql);
 	}
 
 	/**
