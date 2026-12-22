@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Automated GitHub Release workflow that builds a clean phpBB extension package on version bump.
+- Spanish (`es`) translation by andares.
 
 ### Changed
 - Upgraded ESLint and Stylelint devDependencies to latest major versions and migrated to ESLint flat config.
