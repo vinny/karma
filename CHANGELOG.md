@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
+### Changed
+- Updated `README.md` installation link to point to the Releases page and updated the support badge.
+
+### Fixed
+- Added inline `(int)` casts in `delete_forum_content()` queries to clear EPV warnings.
+
+## [1.1.0] - 2026-12-22
+
 ### Added
 - Automated GitHub Release workflow that builds a clean phpBB extension package on version bump.
 - Spanish (`es`) translation by andares.
