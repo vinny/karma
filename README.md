@@ -18,7 +18,7 @@ Karma System adds post voting to phpBB, letting members upvote or downvote posts
 
 ## Installation
 
-1. Download the extension repository.
+1. Download the latest package from the [Releases page](https://github.com/vinny/karma/releases).
 2. Copy the files to your phpBB installation under `ext/vinny/karma/`:
    ```text
    phpBB/ext/vinny/karma/
@@ -41,7 +41,7 @@ Automated extension tests run via GitHub Actions on every push and pull request.
 
 ## Support
 
-[![Donate with Ko-fi](https://img.shields.io/badge/Donate-Ko--fi-29ABE2.svg)](https://ko-fi.com/vinny1)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3J51IS0BE)
 
 ## License
 
